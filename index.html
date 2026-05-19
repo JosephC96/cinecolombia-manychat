@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta ManyChat — Cinepolitana · CineColombia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0e8;
+    --cream: #ede8dc;
+    --red: #d4281c;
+    --red-dim: #a01f15;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --mid: #2a2420;
+    --muted: #7a6f65;
+    --border: rgba(201,168,76,0.18);
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 60% 30%, rgba(212,40,28,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 80% at 15% 80%, rgba(201,168,76,0.08) 0%, transparent 60%);
+  }
+
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 64px;
+    position: relative;
+    z-index: 2;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .logo-pill {
+    background: var(--red);
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: 13px;
+    letter-spacing: 2px;
+    padding: 6px 14px;
+    border-radius: 2px;
+  }
+
+  .logo-sep { width: 1px; height: 28px; background: var(--border); }
+
+  .logo-client {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .hero-meta {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 64px;
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(72px, 10vw, 130px);
+    line-height: 0.92;
+    letter-spacing: 1px;
+    margin-bottom: 32px;
+  }
+
+  .hero-title em {
+    font-style: normal;
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: #b8afa3;
+    max-width: 520px;
+    font-weight: 300;
+    line-height: 1.7;
+    border-left: 2px solid var(--red);
+    padding-left: 20px;
+  }
+
+  .hero-bottom {
+    padding: 32px 64px;
+    display: flex;
+    gap: 48px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    border-top: 1px solid var(--border);
+  }
+
+  .hero-stat { text-align: center; }
+  .hero-stat .n {
+    font-family: var(--font-display);
+    font-size: 42px;
+    line-height: 1;
+    color: var(--gold);
+  }
+  .hero-stat .l {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .hero-divider { width: 1px; height: 50px; background: var(--border); }
+
+  /* ─── NAV ─── */
+  .toc {
+    padding: 48px 64px;
+    border-bottom: 1px solid var(--border);
+    background: var(--mid);
+  }
+
+  .toc-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .toc-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .toc-item {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: #a09690;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .toc-item:hover {
+    background: var(--gold);
+    color: var(--black);
+    border-color: var(--gold);
+  }
+
+  .toc-num {
+    color: var(--red);
+    font-weight: 500;
+  }
+
+  /* ─── SECTIONS ─── */
+  section {
+    padding: 80px 64px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  section:nth-child(even) { background: rgba(42,36,32,0.4); }
+
+  .section-header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 32px;
+    align-items: start;
+    margin-bottom: 56px;
+  }
+
+  .section-num {
+    font-family: var(--font-display);
+    font-size: 100px;
+    line-height: 0.85;
+    color: rgba(201,168,76,0.12);
+    user-select: none;
+    letter-spacing: -2px;
+  }
+
+  .section-title-block {}
+  .section-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 4vw, 56px);
+    line-height: 1;
+    letter-spacing: 1px;
+  }
+
+  .section-intro {
+    font-size: 15px;
+    color: #b8afa3;
+    max-width: 680px;
+    margin-top: 12px;
+    font-weight: 300;
+  }
+
+  /* ─── CARDS ─── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .card {
+    background: var(--black);
+    padding: 36px 32px;
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .card:hover { background: var(--mid); }
+
+  .card-icon {
+    font-size: 28px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    color: var(--white);
+  }
+
+  .card-body {
+    font-size: 13.5px;
+    color: #9a9088;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .card-tag {
+    display: inline-block;
+    margin-top: 16px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(201,168,76,0.08);
+    padding: 4px 10px;
+    border-radius: 1px;
+  }
+
+  /* ─── FAQ TRIGGERS ─── */
+  .faq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+
+  .faq-item {
+    background: var(--black);
+    padding: 28px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    transition: background 0.2s;
+  }
+
+  .faq-item:hover { background: var(--mid); }
+
+  .faq-q-mark {
+    font-family: var(--font-display);
+    font-size: 40px;
+    color: var(--red);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .faq-q {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.5;
+  }
+
+  /* ─── FLOW CHART ─── */
+  .flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 700px;
+  }
+
+  .flow-step {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .flow-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 2px;
+  }
+
+  .flow-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .flow-dot.red { background: var(--red); }
+
+  .flow-line {
+    width: 1px;
+    flex: 1;
+    background: var(--border);
+    min-height: 40px;
+    margin: 6px 0;
+  }
+
+  .flow-content {
+    padding-bottom: 32px;
+  }
+
+  .flow-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .flow-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+
+  .flow-body {
+    font-size: 13.5px;
+    color: #9a9088;
+    line-height: 1.7;
+  }
+
+  /* ─── HIGHLIGHT BAND ─── */
+  .band {
+    background: var(--red);
+    padding: 40px 64px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .band-icon { font-size: 36px; flex-shrink: 0; }
+
+  .band-text {}
+
+  .band-title {
+    font-family: var(--font-display);
+    font-size: 28px;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+
+  .band-body {
+    font-size: 14px;
+    color: rgba(245,240,232,0.8);
+    font-weight: 300;
+  }
+
+  /* ─── TABLE ─── */
+  .req-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+
+  .req-table th {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 400;
+  }
+
+  .req-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(201,168,76,0.06);
+    color: #b8afa3;
+    vertical-align: top;
+    line-height: 1.6;
+  }
+
+  .req-table tr:hover td { background: rgba(42,36,32,0.6); color: var(--white); }
+
+  .req-table .cat {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .req-table .req-item {
+    font-weight: 400;
+    color: var(--white);
+  }
+
+  .badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 1px;
+  }
+
+  .badge-req { background: rgba(212,40,28,0.15); color: var(--red); border: 1px solid rgba(212,40,28,0.2); }
+  .badge-opt { background: rgba(201,168,76,0.1); color: var(--gold); border: 1px solid rgba(201,168,76,0.15); }
+
+  /* ─── TIMELINE ─── */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .tl-phase {
+    background: var(--black);
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tl-phase::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .tl-phase.p1::before { background: var(--gold); }
+  .tl-phase.p2::before { background: var(--red); }
+  .tl-phase.p3::before { background: #5a9fd4; }
+  .tl-phase.p4::before { background: #7db87d; }
+
+  .tl-num {
+    font-family: var(--font-display);
+    font-size: 64px;
+    line-height: 1;
+    color: rgba(255,255,255,0.04);
+    position: absolute;
+    right: 16px;
+    top: 12px;
+  }
+
+  .tl-week {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .tl-phase.p1 .tl-week { color: var(--gold); }
+  .tl-phase.p2 .tl-week { color: var(--red); }
+  .tl-phase.p3 .tl-week { color: #5a9fd4; }
+  .tl-phase.p4 .tl-week { color: #7db87d; }
+
+  .tl-title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+
+  .tl-items { list-style: none; }
+  .tl-items li {
+    font-size: 12.5px;
+    color: #9a9088;
+    padding: 4px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.5;
+  }
+
+  .tl-items li::before {
+    content: '—';
+    color: var(--border);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    padding: 100px 64px;
+    text-align: center;
+    background:
+      radial-gradient(ellipse 60% 80% at 50% 50%, rgba(212,40,28,0.08) 0%, transparent 70%);
+    border-bottom: none;
+  }
+
+  .cta-sup {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+
+  .cta-title {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 6vw, 80px);
+    line-height: 1;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+  }
+
+  .cta-body {
+    font-size: 15px;
+    color: #9a9088;
+    max-width: 500px;
+    margin: 0 auto 40px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .cta-prepared {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 32px 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    background: var(--mid);
+  }
+
+  .footer-brand { font-family: var(--font-mono); font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); }
+  .footer-conf { font-family: var(--font-mono); font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: rgba(122,111,101,0.5); }
+
+  /* ─── CALLOUT ─── */
+  .callout {
+    border: 1px solid var(--gold);
+    background: rgba(201,168,76,0.04);
+    padding: 28px 32px;
+    margin-top: 40px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .callout-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+  .callout-body { font-size: 14px; color: #c8bfb4; line-height: 1.7; }
+  .callout-body strong { color: var(--gold); font-weight: 500; }
+
+  /* ─── ANIM ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow { animation: fadeUp 0.6s ease both; }
+  .hero-title   { animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-sub     { animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-bottom  { animation: fadeUp 0.6s 0.35s ease both; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .hero-top, section, .toc, .band, .cta-section, footer { padding-left: 28px; padding-right: 28px; }
+    .hero-content { padding: 60px 28px; }
+    .hero-bottom { padding: 24px 28px; gap: 24px; flex-wrap: wrap; }
+    .section-header { grid-template-columns: 1fr; gap: 12px; }
+    .section-num { font-size: 60px; display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-top">
+    <div class="logo-area">
+      <span class="logo-pill">Interactive Media</span>
+      <span class="logo-sep"></span>
+      <span class="logo-client">Para CineColombia · Cinepolitana</span>
+    </div>
+    <div class="hero-meta">Propuesta · Mayo 2026</div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Automatización conversacional</div>
+    <h1 class="hero-title">Bot de<br><em>Atención</em><br>Cinepolitana</h1>
+    <p class="hero-sub">Una solución de automatización inteligente sobre ManyChat para los restaurantes de Cinepolitana, diseñada para atender consultas frecuentes, gestionar reservas y elevar la experiencia desde Instagram y Facebook.</p>
+  </div>
+  <div class="hero-bottom">
+    <div class="hero-stat"><div class="n">24/7</div><div class="l">Atención continua</div></div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat"><div class="n">6</div><div class="l">Consultas automatizadas</div></div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat"><div class="n">2</div><div class="l">Canales cubiertos</div></div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat"><div class="n">Multi</div><div class="l">Sede / restaurante</div></div>
+  </div>
+</div>
+
+<!-- TOC -->
+<nav class="toc">
+  <div class="toc-label">Contenido de la propuesta</div>
+  <div class="toc-grid">
+    <a href="#funcionamiento" class="toc-item"><span class="toc-num">01</span>Funcionamiento</a>
+    <a href="#alcance" class="toc-item"><span class="toc-num">02</span>Alcance en redes</a>
+    <a href="#personalizacion" class="toc-item"><span class="toc-num">03</span>Personalización</a>
+    <a href="#reservas" class="toc-item"><span class="toc-num">04</span>Reservas</a>
+    <a href="#timeline" class="toc-item"><span class="toc-num">05</span>Tiempos</a>
+    <a href="#requerimientos" class="toc-item"><span class="toc-num">06</span>Requerimientos</a>
+  </div>
+</nav>
+
+<!-- 01 FUNCIONAMIENTO -->
+<section id="funcionamiento">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-title-block">
+      <div class="section-eyebrow">Cómo opera el sistema</div>
+      <h2 class="section-title">Funcionamiento General</h2>
+      <p class="section-intro">El bot actúa como el primer punto de contacto en los mensajes directos de Instagram y Facebook, respondiendo de forma inmediata, precisa y con la voz de cada restaurante.</p>
+    </div>
+  </div>
+
+  <div class="flow">
+    <div class="flow-step">
+      <div class="flow-left">
+        <div class="flow-dot"></div>
+        <div class="flow-line"></div>
+      </div>
+      <div class="flow-content">
+        <div class="flow-label">Paso 01</div>
+        <div class="flow-title">Detección del mensaje</div>
+        <div class="flow-body">Un usuario escribe un mensaje directo en Instagram o Facebook al perfil de Cinepolitana. ManyChat detecta el mensaje y evalúa su intención mediante palabras clave y patrones configurados por el equipo.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-left">
+        <div class="flow-dot"></div>
+        <div class="flow-line"></div>
+      </div>
+      <div class="flow-content">
+        <div class="flow-label">Paso 02</div>
+        <div class="flow-title">Menú de intenciones</div>
+        <div class="flow-body">Si el mensaje no coincide con un patrón claro, el bot presenta un menú interactivo con las consultas más frecuentes: horarios, ubicación, reservas, servicios, pet friendly y contacto. El usuario selecciona con un toque.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-left">
+        <div class="flow-dot"></div>
+        <div class="flow-line"></div>
+      </div>
+      <div class="flow-content">
+        <div class="flow-label">Paso 03</div>
+        <div class="flow-title">Respuesta automatizada</div>
+        <div class="flow-body">El flujo entrega la información correcta: texto, botones de acción (reservar, llamar, ver mapa) e incluso imágenes del restaurante. Cada respuesta está redactada con el tono y los datos específicos de cada sede.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-left">
+        <div class="flow-dot red"></div>
+        <div class="flow-line"></div>
+      </div>
+      <div class="flow-content">
+        <div class="flow-label">Paso 04</div>
+        <div class="flow-title">Escalamiento humano</div>
+        <div class="flow-body">Si la consulta supera el alcance del bot —reclamos, peticiones especiales, grupos grandes— el sistema etiqueta la conversación y notifica al equipo, garantizando que ningún usuario quede sin atención.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-left">
+        <div class="flow-dot"></div>
+      </div>
+      <div class="flow-content">
+        <div class="flow-label">Paso 05</div>
+        <div class="flow-title">Registro y analítica</div>
+        <div class="flow-body">ManyChat registra cada interacción, los flujos más usados, las preguntas sin respuesta y los momentos de escalamiento. Este dato retroalimenta la optimización continua del bot.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-icon">💬</div>
+    <div class="callout-body">El bot no reemplaza la atención humana: la <strong>potencia</strong>. Los equipos de sala dedican su tiempo a lo que importa; el bot gestiona el volumen de consultas repetitivas de forma instantánea, las 24 horas.</div>
+  </div>
+</section>
+
+<!-- 02 ALCANCE -->
+<section id="alcance">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-title-block">
+      <div class="section-eyebrow">Instagram & Facebook</div>
+      <h2 class="section-title">Alcance de Automatización</h2>
+      <p class="section-intro">La solución opera de forma nativa en ambas plataformas, cubriendo todos los puntos donde los clientes inician conversaciones.</p>
+    </div>
+  </div>
+
+  <div class="card-grid" style="margin-bottom:40px;">
+    <div class="card">
+      <span class="card-icon">📸</span>
+      <div class="card-title">Instagram DM</div>
+      <div class="card-body">Respuestas automáticas a mensajes directos. Activaciones desde el botón "Enviar mensaje" del perfil y desde historias con respuestas. Menús interactivos con botones y respuestas rápidas.</div>
+      <span class="card-tag">Incluido</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">📘</span>
+      <div class="card-title">Facebook Messenger</div>
+      <div class="card-body">Cobertura completa en Messenger: saludo de bienvenida para nuevos conversadores, respuestas a comentarios en publicaciones (privadas o públicas) y el mismo menú de intenciones sincronizado.</div>
+      <span class="card-tag">Incluido</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">💬</span>
+      <div class="card-title">Comentarios en posts</div>
+      <div class="card-body">Cuando un usuario comenta "reserva", "horario" u otras palabras clave en una publicación, el bot le envía un DM automático con la información solicitada, sin exponer datos sensibles en los comentarios públicos.</div>
+      <span class="card-tag">Incluido</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">📢</span>
+      <div class="card-title">Historias & Reels</div>
+      <div class="card-body">Activación de flujos desde respuestas a historias: una persona que responde "¿tienen reservas?" a una historia recibe inmediatamente el flujo de reservas sin necesidad de búsqueda adicional.</div>
+      <span class="card-tag">Incluido</span>
+    </div>
+  </div>
+
+  <div style="margin-top:0;">
+    <div class="section-eyebrow" style="margin-bottom:20px;">Consultas automatizadas</div>
+    <div class="faq-grid">
+      <div class="faq-item"><div class="faq-q-mark">?</div><div class="faq-q">¿El restaurante es pet friendly?</div></div>
+      <div class="faq-item"><div class="faq-q-mark">?</div><div class="faq-q">¿Cuáles son los horarios de apertura y cierre?</div></div>
+      <div class="faq-item"><div class="faq-q-mark">?</div><div class="faq-q">¿Cómo puedo hacer una reserva?</div></div>
+      <div class="faq-item"><div class="faq-q-mark">?</div><div class="faq-q">¿Dónde están ubicados?</div></div>
+      <div class="faq-item"><div class="faq-q-mark">?</div><div class="faq-q">¿Qué servicios tienen disponibles?</div></div>
+      <div class="faq-item"><div class="faq-q-mark">?</div><div class="faq-q">¿Cuáles son los canales de contacto?</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 PERSONALIZACIÓN -->
+<section id="personalizacion">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-title-block">
+      <div class="section-eyebrow">Adaptación por restaurante</div>
+      <h2 class="section-title">Personalización</h2>
+      <p class="section-intro">Cada restaurante de Cinepolitana tiene su propia identidad, ubicación y oferta. El bot refleja esas diferencias sin requerir desarrollos separados.</p>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="card-icon">🗺️</span>
+      <div class="card-title">Datos por sede</div>
+      <div class="card-body">Horarios, dirección, enlace a Google Maps, teléfono y política pet friendly configurados de forma independiente para cada restaurante. Un cambio de horario se actualiza sin tocar los flujos.</div>
+      <span class="card-tag">Por restaurante</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">🎨</span>
+      <div class="card-title">Tono de voz</div>
+      <div class="card-body">Los textos de cada flujo se adaptan a la personalidad del restaurante: más casual, más formal o con énfasis en ciertos servicios (terraza, bar, eventos privados). Sin cambiar la estructura del bot.</div>
+      <span class="card-tag">Configurable</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">🔗</span>
+      <div class="card-title">URL de reservas propia</div>
+      <div class="card-body">Cada restaurante tiene su propio enlace de reservas. El bot inserta el enlace correcto según el perfil desde donde se inicia la conversación, eliminando redireccionamientos incorrectos.</div>
+      <span class="card-tag">Por restaurante</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">📋</span>
+      <div class="card-title">Menú y servicios</div>
+      <div class="card-body">La sección de servicios puede mostrar diferenciales específicos de cada sede: menú del día, eventos temáticos, opciones veganas, happy hour, sala privada, parqueadero, etc.</div>
+      <span class="card-tag">Configurable</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">👥</span>
+      <div class="card-title">Operadores de escalamiento</div>
+      <div class="card-body">El bot puede escalar a contactos distintos según la sede: el administrador de cada restaurante recibe las conversaciones que requieren atención humana, no un buzón centralizado.</div>
+      <span class="card-tag">Por restaurante</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">🌐</span>
+      <div class="card-title">Idioma</div>
+      <div class="card-body">Posibilidad de activar respuestas en inglés para sedes con alto flujo de visitantes extranjeros, detectado por el idioma del perfil del usuario o mediante un menú de selección inicial.</div>
+      <span class="card-tag">Opcional</span>
+    </div>
+  </div>
+</section>
+
+<!-- 04 RESERVAS -->
+<section id="reservas">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div class="section-title-block">
+      <div class="section-eyebrow">Conversión desde redes</div>
+      <h2 class="section-title">Redirección a Reservas</h2>
+      <p class="section-intro">La reserva es el objetivo central del bot: cada flujo de conversación está diseñado para reducir la fricción y llevar al usuario a completar su reserva.</p>
+    </div>
+  </div>
+
+  <div class="card-grid" style="margin-bottom:40px;">
+    <div class="card">
+      <span class="card-icon">🔘</span>
+      <div class="card-title">Botón de reserva directo</div>
+      <div class="card-body">Cada respuesta relevante incluye un botón de acción "Reservar ahora" que abre la plataforma de reservas del restaurante (OpenTable, Resy, sitio propio o formulario) directamente en el navegador.</div>
+      <span class="card-tag">Siempre visible</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">⚡</span>
+      <div class="card-title">Activación proactiva</div>
+      <div class="card-body">Si el usuario consulta horarios o ubicación, el bot no solo responde: también sugiere realizar una reserva para garantizar disponibilidad, con el botón al alcance inmediato.</div>
+      <span class="card-tag">Inteligente</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">📅</span>
+      <div class="card-title">Captura de intención</div>
+      <div class="card-body">Para sedes sin sistema de reservas en línea, el bot puede capturar nombre, número de personas y fecha preferida, y enviar ese dato al equipo del restaurante por WhatsApp o correo.</div>
+      <span class="card-tag">Opcional</span>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-icon">🎯</div>
+    <div class="callout-body">El bot está pensado para <strong>acortar el camino entre el interés y la mesa</strong>. Cada clic de menos entre el usuario y su reserva es una conversión adicional para el restaurante.</div>
+  </div>
+</section>
+
+<!-- BAND -->
+<div class="band">
+  <div class="band-icon">⏱️</div>
+  <div class="band-text">
+    <div class="band-title">Tiempos de Desarrollo e Integración</div>
+    <div class="band-body">Implementación ágil en fases, con el bot operativo en los primeros 10 días hábiles.</div>
+  </div>
+</div>
+
+<!-- 05 TIMELINE -->
+<section id="timeline">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div class="section-title-block">
+      <div class="section-eyebrow">Plan de implementación</div>
+      <h2 class="section-title">Tiempos Estimados</h2>
+      <p class="section-intro">El proceso de implementación se divide en cuatro fases. La duración total depende de la cantidad de restaurantes a configurar y la velocidad de entrega de los insumos por parte del cliente.</p>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-phase p1">
+      <div class="tl-num">1</div>
+      <div class="tl-week">Semana 1</div>
+      <div class="tl-title">Onboarding & Configuración</div>
+      <ul class="tl-items">
+        <li>Conexión de páginas de Instagram y Facebook a ManyChat</li>
+        <li>Levantamiento de información por restaurante (horarios, URL de reservas, servicios)</li>
+        <li>Definición del tono de voz y flujos a construir</li>
+        <li>Revisión de accesos y permisos de plataformas</li>
+      </ul>
+    </div>
+    <div class="tl-phase p2">
+      <div class="tl-num">2</div>
+      <div class="tl-week">Semana 1–2</div>
+      <div class="tl-title">Construcción de Flujos</div>
+      <ul class="tl-items">
+        <li>Desarrollo del menú principal y subflujos de FAQ</li>
+        <li>Configuración de keywords y triggers</li>
+        <li>Implementación de botones de reserva y redirección</li>
+        <li>Configuración del flujo de escalamiento humano</li>
+      </ul>
+    </div>
+    <div class="tl-phase p3">
+      <div class="tl-num">3</div>
+      <div class="tl-week">Semana 2</div>
+      <div class="tl-title">Pruebas & Ajustes</div>
+      <ul class="tl-items">
+        <li>Pruebas internas de todos los flujos</li>
+        <li>Revisión y aprobación por parte del equipo de Cinepolitana</li>
+        <li>Correcciones según feedback</li>
+        <li>Prueba piloto en una sede antes del despliegue general</li>
+      </ul>
+    </div>
+    <div class="tl-phase p4">
+      <div class="tl-num">4</div>
+      <div class="tl-week">Semana 3</div>
+      <div class="tl-title">Lanzamiento & Entrenamiento</div>
+      <ul class="tl-items">
+        <li>Activación en todos los restaurantes</li>
+        <li>Sesión de capacitación al equipo de CineColombia</li>
+        <li>Entrega de documento de operación y actualización</li>
+        <li>Seguimiento post-lanzamiento de 7 días</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:40px;">
+    <div class="callout-icon">📌</div>
+    <div class="callout-body"><strong>Estimado total: 3 semanas</strong> para el primer restaurante. Restaurantes adicionales se suman en <strong>2–3 días hábiles</strong> cada uno, una vez el flujo base esté aprobado. La velocidad de entrega de insumos (URL de reservas, datos de sede, accesos) por parte del cliente es el factor determinante.</div>
+  </div>
+</section>
+
+<!-- 06 REQUERIMIENTOS -->
+<section id="requerimientos">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <div class="section-title-block">
+      <div class="section-eyebrow">Lo que necesitamos para comenzar</div>
+      <h2 class="section-title">Requerimientos Técnicos</h2>
+      <p class="section-intro">Para poner en marcha el bot es necesario contar con acceso a ciertos activos digitales y datos operativos. A continuación, el listado completo.</p>
+    </div>
+  </div>
+
+  <table class="req-table">
+    <thead>
+      <tr>
+        <th>Categoría</th>
+        <th>Requerimiento</th>
+        <th>Tipo</th>
+        <th>Notas</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="cat">Plataforma</td>
+        <td class="req-item">Cuenta de ManyChat (Pro)</td>
+        <td><span class="badge badge-req">Requerido</span></td>
+        <td>Necesaria para flujos avanzados, conexión con Instagram y uso de botones. Puede ser contratada por el cliente o gestionada por Interactive Media.</td>
+      </tr>
+      <tr>
+        <td class="cat">Accesos</td>
+        <td class="req-item">Rol de administrador en las páginas de Facebook e Instagram de cada restaurante</td>
+        <td><span class="badge badge-req">Requerido</span></td>
+        <td>Sin acceso de administrador no es posible conectar ManyChat a los perfiles. Se puede otorgar un acceso temporal.</td>
+      </tr>
+      <tr>
+        <td class="cat">Accesos</td>
+        <td class="req-item">Acceso a Meta Business Suite o Business Manager</td>
+        <td><span class="badge badge-req">Requerido</span></td>
+        <td>Necesario para autorizar la integración de ManyChat con las páginas.</td>
+      </tr>
+      <tr>
+        <td class="cat">Información</td>
+        <td class="req-item">Datos operativos por restaurante (horarios, dirección, teléfono, email, política pet friendly)</td>
+        <td><span class="badge badge-req">Requerido</span></td>
+        <td>Proporcionados por el equipo de Cinepolitana mediante un formulario de levantamiento que entregamos al inicio del proyecto.</td>
+      </tr>
+      <tr>
+        <td class="cat">Reservas</td>
+        <td class="req-item">URL del sistema de reservas por restaurante</td>
+        <td><span class="badge badge-req">Requerido</span></td>
+        <td>Puede ser un enlace de OpenTable, Resy, sitio web propio u otro. Si no existe, se evalúa la captura de datos dentro del bot.</td>
+      </tr>
+      <tr>
+        <td class="cat">Identidad</td>
+        <td class="req-item">Guía de tono de voz o lineamientos de comunicación</td>
+        <td><span class="badge badge-opt">Opcional</span></td>
+        <td>Si no existe, el equipo de Interactive Media propone un tono basado en el perfil de la marca y lo valida con el cliente.</td>
+      </tr>
+      <tr>
+        <td class="cat">Escalamiento</td>
+        <td class="req-item">Contacto de escalamiento humano por restaurante (WhatsApp o Messenger)</td>
+        <td><span class="badge badge-req">Requerido</span></td>
+        <td>Persona o número a quien se notifica cuando el bot no puede resolver una consulta. Puede ser una bandeja centralizada o por sede.</td>
+      </tr>
+      <tr>
+        <td class="cat">Integraciones</td>
+        <td class="req-item">Conexión con WhatsApp Business API</td>
+        <td><span class="badge badge-opt">Opcional</span></td>
+        <td>Permite extender la misma lógica del bot a WhatsApp. Requiere aprobación de cuenta de WhatsApp Business API (proceso separado con Meta).</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-sup">Próximo paso</div>
+  <h2 class="cta-title">¿Seguimos adelante?</h2>
+  <p class="cta-body">Estamos listos para arrancar desde la semana de aprobación. El siguiente paso es una reunión de kick-off para entregar el formulario de levantamiento de información y definir el restaurante piloto.</p>
+  <div class="cta-prepared">Preparado por Interactive Media · interactivemedia.com.co</div>
+</section>
+
+<footer>
+  <div class="footer-brand">Interactive Media · 2026</div>
+  <div class="footer-conf">Documento confidencial — elaborado para CineColombia / Cinepolitana</div>
+</footer>
+
+</body>
+</html>
